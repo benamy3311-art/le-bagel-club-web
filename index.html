@@ -3,561 +3,529 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Le Bagel Club</title>
+<title>Le Bagel Club · Bagels de verdad, desde 2005</title>
 <meta name="theme-color" content="#FCF3DB">
 <meta name="description" content="Bagels, café y panadería en Chapinero desde 2005. La carta completa y cómo llegar a la Cra. 14 #79-47, Bogotá.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Le Bagel Club · Bagels en la 14 con 79">
 <meta property="og:description" content="Bagels, café y panadería en Chapinero. Cra. 14 #79-47, Bogotá.">
+<!-- PENDIENTE: URL pública definitiva. Se reutilizan la URL y la imagen de compartir de la web actual (web-3d). -->
 <meta property="og:url" content="https://benamy3311-art.github.io/le-bagel-club-web/">
 <meta property="og:image" content="https://benamy3311-art.github.io/le-bagel-club-web/img/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/logo-carbon.webp">
+<link rel="icon" href="img/logo-carbon.webp" type="image/webp">
+<link rel="preload" as="image" href="img/bagel-480.webp" type="image/webp" imagesrcset="img/bagel-480.webp 480w, img/bagel-880.webp 880w" imagesizes="(min-width: 900px) 460px, 70vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-} }
-</script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Manual de marca: cuatro colores. Todo lo demás son transparencias del carbón o de la crema. */
-  --crema: #FCF3DB;      /* fondo de página y superficies claras */
-  --carbon: #151625;     /* texto, superficies oscuras, bordes y foco */
-  --naranja: #E8781C;    /* acción principal y acentos con texto carbón encima (6,1:1). Nunca como texto o icono sobre crema (2,7:1) */
-  --amarillo: #FEB600;   /* bloques de color con texto carbón (10,2:1). Nunca como texto o icono sobre crema (1,6:1) */
-  --tinta: var(--carbon);
-  --tinta-2: rgba(21, 22, 37, 0.7);    /* 6,4:1 sobre crema: descripciones, navegación */
-  --tinta-3: rgba(21, 22, 37, 0.62);   /* 4,8:1 sobre crema: texto pequeño secundario */
-  --linea: rgba(21, 22, 37, 0.14);     /* separadores decorativos */
-  --subrayado: rgba(21, 22, 37, 0.6);  /* subrayado de enlaces, 4,6:1 */
-  --crema-2: rgba(252, 243, 219, 0.72); /* texto secundario sobre carbón, 8,4:1 */
-  --titulo: 'Bagel Fat One', 'Instrument Sans', system-ui, sans-serif;   /* rótulo: gruesa y redondeada, un solo peso */
-  --texto: 'Instrument Sans', system-ui, sans-serif;
-  --mono: 'Space Mono', ui-monospace, monospace;
-  --lado: clamp(20px, 3.2vw, 48px);
-  --radio: 18px;
-  --borde: 3px solid var(--carbon);     /* raya de menú impreso: marca el ritmo entre bloques */
-  --salida: cubic-bezier(.22, 1, .36, 1);
-  --muelle: cubic-bezier(.34, 1.4, .64, 1);
+  --crema: #FCF3DB; --carbon: #151625; --naranja: #E8781C; --amarillo: #FEB600;
+  --tinta-2: rgba(21, 22, 37, .70); --raya: rgba(21, 22, 37, .16); --crema-2: rgba(252, 243, 219, .72);
+  --r: 12px; --pildora: 999px; --m: 16px;
+  --sale: cubic-bezier(.22, 1, .36, 1);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--crema); overflow-x: clip; }
-body { font-synthesis: none; font: 400 16px/1.55 var(--texto); color: var(--tinta); background: var(--crema); overflow-x: clip; -webkit-font-smoothing: antialiased; }
-img { display: block; max-width: 100%; }
-:focus-visible { outline: 2.5px solid var(--carbon); outline-offset: 3px; border-radius: 6px; }
-.casa :focus-visible { outline-color: var(--crema); }
-::selection { background: var(--amarillo); color: var(--carbon); }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-h1, h2, h3 { font-family: var(--titulo); font-weight: 400; letter-spacing: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0; background: var(--crema); color: var(--carbon);
+  font: 400 16px/1.5 'DM Sans', system-ui, sans-serif; font-optical-sizing: auto;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+h1, h2, h3, p, ul, dl, dd, figure, address { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+address { font-style: normal; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--carbon); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
-/* Botones con borde de imprenta, sin sombras: la profundidad la pone la foto */
-.pedir { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 999px; background: var(--naranja); color: var(--carbon); border: 2px solid var(--carbon); font: 600 16px/1 var(--texto); transition: transform .35s var(--muelle); }
-.pedir:hover { transform: translateY(-2px) rotate(-1deg); }
-.pedir:active { transform: scale(.97); transition-duration: .08s; }
-.pedir svg { width: 15px; height: 15px; transition: transform .35s var(--muelle); }
-.pedir:hover svg { transform: translate(2px, -2px); }
-.secundario { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px; border-radius: 999px; background: var(--crema); border: 2px solid var(--carbon); font: 600 16px/1 var(--texto); transition: background .2s, color .2s, transform .35s var(--muelle); }
-.secundario:hover { background: var(--carbon); color: var(--crema); }
-.enlace { display: inline-block; padding: 12px 0; font: 500 16px/21px var(--texto); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; text-decoration-color: var(--subrayado); transition: text-decoration-color .2s; }
-.enlace:hover { text-decoration-color: var(--tinta); }
-.antetitulo { font: 500 14px/1.3 var(--texto); color: var(--tinta-2); letter-spacing: 0.01em; }
+.salto { position: absolute; left: var(--m); top: 8px; z-index: 50; transform: translateY(-200%); background: var(--carbon); color: var(--crema); padding: 0 20px; min-height: 44px; display: inline-flex; align-items: center; border-radius: var(--pildora); font-weight: 600; text-decoration: none; }
+.salto:focus-visible { transform: none; outline-color: var(--crema); outline-offset: -6px; }
 
-/* Encabezado: raya de menú impreso abajo */
-.cabecera { position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 32px; padding: 12px var(--lado); background: var(--crema); color: var(--carbon); border-bottom: var(--borde); }
-.cabecera__logo img { height: 40px; width: auto; }
-.cabecera nav { display: flex; gap: 28px; font: 500 15px/1 var(--texto); color: var(--tinta-2); }
-.cabecera nav a { display: inline-block; padding: 9px 0; }
-.cabecera nav a:hover { color: var(--carbon); }
-.cabecera .secundario { height: 42px; padding: 0 18px; font-size: 15px; }
+/* Controles: píldoras, chips y enlaces con tacto */
+.tacto { transition: transform 240ms var(--sale); }
+.tacto:active { transform: scale(.96); transition-duration: 80ms; }
+@media (hover: hover) { .tacto:hover { transform: translateY(-2px); transition-duration: 80ms; } .tacto:hover:active { transform: scale(.96); } }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: var(--pildora); font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; }
+.btn--pedir { background: var(--naranja); color: var(--carbon); }
+.btn--carbon { background: var(--carbon); color: var(--crema); }
+.subr { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
-/* ───── Acto 1: portada ───── */
-.portada { position: relative; display: grid; grid-template-columns: 42% 58%; grid-template-rows: 1fr auto; min-height: calc(100svh - 67px); }
-.portada__bloque { grid-column: 1; grid-row: 1; position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 4vw, 64px) clamp(24px, 3.4vw, 56px); background: var(--amarillo); border-right: var(--borde); }
-.portada__pregunta { font: 600 17px/1.2 var(--texto); margin-top: 22px; }
-.portada__bloque h1 { font-size: clamp(54px, 5.9vw, 92px); line-height: 0.95; margin: 10px 0 22px; }
-.portada__lead { font-size: 18px; line-height: 1.45; max-width: 34ch; }
-.portada__acciones { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-.portada__recorrido { align-self: flex-start; margin-top: 10px; }
-/* Vitrina: cuatro productos de la tienda en una rejilla de menú, separados por rayas carbón */
-.vitrina { grid-column: 2; grid-row: 1; position: relative; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; background: var(--carbon); }
-.vitrina a { position: relative; overflow: hidden; background: var(--crema); }
-.vitrina img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--salida); }
-.vitrina a:hover img { transform: scale(1.04); }
-.vitrina__nota { position: absolute; right: var(--lado); top: 14px; z-index: 2; padding: 5px 10px; border-radius: 999px; background: var(--crema); font: 400 11px/1 var(--mono); color: rgba(21, 22, 37, 0.62); text-transform: uppercase; pointer-events: none; }
-/* Cada precio, en una etiqueta impresa con ojal */
-.etiqueta { position: absolute; left: 16px; bottom: 16px; max-width: calc(100% - 40px); display: grid; gap: 3px; padding: 9px 14px 10px 30px; background: var(--crema); border: 2px solid var(--carbon); border-radius: 7px; font-family: var(--mono); text-transform: uppercase; transform: rotate(-3deg); transform-origin: left bottom; transition: transform .45s var(--muelle); }
-.vitrina a:nth-child(even) .etiqueta { transform: rotate(2.5deg); }
-.vitrina a:hover .etiqueta { transform: rotate(0deg) translateY(-2px); }
-.etiqueta::before { content: ''; position: absolute; left: 9px; top: 9px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--carbon); background: var(--amarillo); }
-.etiqueta small { font-size: 11px; letter-spacing: .05em; }
-.etiqueta b { font-size: clamp(15px, 1.45vw, 21px); line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+/* Cabecera */
+.cab-sitio { height: 56px; display: flex; align-items: center; padding-inline: var(--m); background: var(--crema); }
+.logo { display: flex; width: max-content; align-items: center; min-height: 44px; }
+.logo img { height: 32px; width: auto; }
+.cab-sitio nav, .cab-sitio__der { display: none; }
 
-.estado-local { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; padding: 7px 12px; border: 1.5px solid var(--carbon); border-radius: 999px; background: var(--crema); font: 600 13px/1 var(--texto); }
-.estado-local i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--tinta-2); }
-.estado-local.abierto i { background: var(--carbon); box-shadow: 0 0 0 3px var(--amarillo); }
+/* Portada */
+.portada { padding: 16px var(--m) 0; min-height: calc(100svh - 56px); display: flex; flex-direction: column; overflow-x: clip; }
+.portada__in { container-type: inline-size; flex: 1; display: flex; flex-direction: column; }
+.cab { position: relative; --fs: clamp(72px, 13.16cqw, 176px); }
+h1 { display: flow-root; position: relative; z-index: 1; font-weight: 800; line-height: .88; letter-spacing: -.045em; font-size: var(--fs); }
+.l { display: block; padding-block: .1em .16em; margin-block: -.1em -.16em; overflow-x: visible; overflow-y: clip; }
+.l > span { display: block; animation: sube 600ms var(--sale) both; }
+.b > span { animation-delay: 60ms; } .c > span { animation-delay: 120ms; }
+.a { font-size: calc(100cqw * .335); } .b { font-size: calc(100cqw * .2155); } .c { font-size: calc(100cqw * .181); }
+@keyframes sube { from { transform: translateY(120%); } }
+.bagel { position: relative; z-index: 0; width: 70vw; margin: -24px 0 0 auto; animation: entra 700ms cubic-bezier(.34, 1.4, .64, 1) 200ms both; }
+.bagel img { width: 100%; height: auto; }
+@keyframes entra { from { opacity: 0; transform: translateY(24px) scale(.96) rotate(-8deg); } }
+@supports (animation-timeline: scroll()) {
+  .bagel img { animation: gira linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  @keyframes gira { to { rotate: 90deg; } }
+}
+.portada__txt { padding-block: 16px 32px; }
+.estado { display: flex; align-items: baseline; gap: 8px; font-size: 15px; line-height: 1.4; color: var(--tinta-2); }
+.estado i { display: none; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--carbon); transform: translateY(-1px); }
+.estado.con-js i { display: block; }
+.lead { margin-top: 12px; max-width: 320px; font-size: 17px; line-height: 1.45; }
+.portada .subr { margin-top: 8px; }
 
-/* Pestañas de la carta, como el canto de un menú */
-.familias { grid-column: 1 / -1; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); border-top: var(--borde); border-bottom: var(--borde); background: var(--crema); }
-.familias a { display: flex; justify-content: space-between; align-items: baseline; padding: 18px var(--lado); font: 400 21px/1 var(--titulo); transition: background .2s; }
-.familias a + a { border-left: 2px solid var(--carbon); }
-.familias a:hover { background: var(--amarillo); }
-.familias span { font: 400 12px/1 var(--mono); color: var(--tinta-2); }
-.familia { scroll-margin-top: 84px; }
+/* Secciones */
+h2 { font-size: 56px; font-weight: 800; line-height: .92; letter-spacing: -.035em; text-wrap: balance; }
+section[id], .scroll { scroll-margin-top: 16px; }
 
-/* ───── Acto 2: cómo se arma ───── */
-.armado { position: relative; height: 520vh; background: var(--crema); }
-.armado__fija::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .16; mix-blend-mode: overlay;
-  /* Grano fino de foto encima del 3D. Gris medio en modo superposición: de media no cambia el color del fondo */
-  background-image: url('img/grano.png'); background-size: 256px; }
-.armado__fija { position: sticky; top: 68px; height: calc(100svh - 68px); overflow: hidden; background: var(--crema); }
-.armado__cabeza { position: absolute; left: var(--lado); top: 40px; z-index: 2; }
-.armado__ejemplo { margin-top: 10px; font-size: 15px; color: var(--tinta-2); }
-.armado__cabeza h2 { font-size: clamp(32px, 3.2vw, 48px); line-height: 1.02; margin-top: 10px; }
-#lienzo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s var(--salida); }
-#lienzo.listo { opacity: 1; }
-.respaldo { position: absolute; left: 50%; top: 50%; width: min(42vw, 560px); transform: translate(-50%, -50%); border-radius: 50%; transition: opacity .5s; }
-.respaldo.fuera { opacity: 0; }
-.estado { position: absolute; left: var(--lado); bottom: 56px; z-index: 2; width: min(28vw, 360px); }
-.estado__num { font: 400 12px/1 var(--mono); color: var(--tinta-2); text-transform: uppercase; }
-.estado__nombre { display: block; margin: 12px 0 10px; font: 400 clamp(30px, 2.9vw, 46px)/1.04 var(--titulo); }
-.estado__nombre .l { display: inline-block; transition: transform .5s var(--salida), opacity .35s; }
-.estado__desc { color: var(--tinta-2); font-size: 16px; max-width: 30ch; min-height: 3.1em; }
-.progreso { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 16px; max-width: 300px; }
-.progreso li { height: 6px; border-radius: 3px; background: rgba(21, 22, 37, 0.18); transition: background .3s; }
-.progreso li.si { background: var(--carbon); }
-.progreso li.ahora { background: var(--naranja); box-shadow: inset 0 0 0 1.5px var(--carbon); }
-.estado.cerrado .progreso { display: none; }
-.estado__final { display: none; align-items: center; gap: 18px; margin-top: 18px; }
-.estado.cerrado .estado__final { display: flex; }
-.estado__final b { padding: 6px 12px; border: 2px solid var(--carbon); border-radius: 6px; background: var(--crema); font: 700 20px/1 var(--mono); transform: rotate(-3deg); }
+/* Vitrina */
+.vitrina { background: var(--carbon); color: var(--crema); padding-block: 64px; }
+.vitrina h2 { margin-inline: var(--m); }
+.vitrina :focus-visible { outline-color: var(--crema); }
+.piezas { display: flex; gap: 12px; margin-top: 32px; padding-inline: var(--m); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--m); scrollbar-width: none; }
+.piezas::-webkit-scrollbar { display: none; }
+.piezas li { flex: none; width: 82vw; scroll-snap-align: start; }
+.pieza { display: block; text-decoration: none; }
+.pieza__foto { display: block; overflow: clip; border-radius: var(--r); }
+.pieza__foto img { width: 100%; transition: transform 600ms var(--sale); }
+@media (hover: hover) { .pieza:hover .pieza__foto img { transform: scale(1.03); } }
+.pieza__txt { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 12px; font-size: 17px; line-height: 1.3; font-weight: 600; }
+.pieza__txt span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-.recibo { position: absolute; right: var(--lado); bottom: 56px; z-index: 2; width: 244px; padding: 16px 16px 24px; background: var(--crema); font: 400 11px/1.55 var(--mono); text-transform: uppercase; color: var(--tinta); box-shadow: 0 0 0 1px var(--linea), 0 1px 2px rgba(21, 22, 37, 0.08), 0 18px 32px -18px rgba(21, 22, 37, 0.35); transform: rotate(1.5deg); transition: opacity .4s, transform .5s var(--salida);
-  -webkit-mask: radial-gradient(circle 5px at 50% 100%, #0000 98%, #000) 50% 100% / 13px 100% repeat-x; mask: radial-gradient(circle 5px at 50% 100%, #0000 98%, #000) 50% 100% / 13px 100% repeat-x; }
-.recibo.oculto { opacity: 0; transform: translateY(16px) rotate(3deg); }
-.recibo__marca { text-align: center; font-weight: 700; font-size: 12px; letter-spacing: .04em; }
-.recibo hr { border: 0; border-top: 1px dashed rgba(21, 22, 37, 0.3); margin: 9px 0; }
-.recibo ul { list-style: none; }
-.recibo li { display: flex; gap: 6px; align-items: baseline; color: var(--tinta-3); transition: color .25s; }
-.recibo li i { font-style: normal; min-width: 26px; white-space: nowrap; color: var(--tinta-3); }
-.recibo li.ahora { color: var(--carbon); font-weight: 700; background: var(--naranja); margin: 0 -6px; padding: 0 6px; border-radius: 3px; }
-.recibo li.ahora .p { border-color: rgba(21, 22, 37, 0.35); }
-.recibo li.ahora i::before { content: ''; }
-.recibo li.ahora i { color: var(--carbon); }
-.recibo li .p { flex: 1; border-bottom: 1px dotted rgba(21, 22, 37, 0.22); transform: translateY(-3px); }
-.recibo li b { width: 10px; text-align: right; color: var(--carbon); opacity: 0; transform: scale(1.8); transition: opacity .15s, transform .35s var(--muelle); }
-.recibo li.si { color: var(--tinta); }
-.recibo li.si b { opacity: 1; transform: none; }
-.recibo__total { display: flex; justify-content: space-between; font-weight: 700; font-size: 12px; }
-.recibo__total span:last-child { color: var(--carbon); }
-.sello { position: absolute; left: 30%; bottom: 12px; padding: 4px 10px; border: 2px solid var(--carbon); border-radius: 6px; background: var(--naranja); color: var(--carbon); font: 700 18px/1 var(--mono); letter-spacing: .06em; transform: rotate(-12deg) scale(1.7); opacity: 0; transition: transform .4s var(--muelle), opacity .15s; }
-.sello.si { opacity: 1; transform: rotate(-12deg) scale(1); }
+/* Carta */
+.carta { padding-block: 64px 0; }
+.in { max-width: 1180px; margin-inline: auto; padding-inline: var(--m); }
+.carta__cab p { margin-top: 16px; max-width: 320px; font-size: 17px; line-height: 1.45; }
+.filtros { position: sticky; top: 0; z-index: 5; margin: 16px 0 0; padding: 8px 0; border: 0; min-width: 0; background: var(--crema); }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--m); position: relative; }
+.chips::-webkit-scrollbar { display: none; }
+.chips label { flex: none; display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: var(--pildora); background: rgba(21, 22, 37, .08); color: var(--carbon); font-weight: 600; line-height: 1; cursor: pointer; }
+.chips input:checked + label { background: var(--carbon); color: var(--crema); }
+.filtros input:focus-visible + label { outline: 3px solid var(--carbon); outline-offset: 3px; }
+.familias { display: grid; gap: 48px; padding-top: 32px; padding-bottom: 64px; }
+.familia { transition: opacity 260ms ease-out, transform 260ms ease-out, filter 260ms ease-out; scroll-margin-top: 76px; }
+@starting-style { .familia { opacity: 0; transform: translateY(8px); filter: blur(2px); } }
+.carta:has(#f-bagels:checked) .familia:not([data-fam="bagels"]),
+.carta:has(#f-combos:checked) .familia:not([data-fam="combos"]),
+.carta:has(#f-cafe:checked) .familia:not([data-fam="cafe"]),
+.carta:has(#f-panaderia:checked) .familia:not([data-fam="panaderia"]),
+.carta:has(#f-bebidas:checked) .familia:not([data-fam="bebidas"]) { display: none; }
+.familia h3 { position: relative; display: flex; align-items: baseline; gap: 8px; padding-bottom: 12px; font-size: 32px; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+.familia h3::after { content: ''; position: absolute; inset: auto 0 0 0; height: 2px; background: var(--carbon); }
+.familia h3 span { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--tinta-2); }
+.plato { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 16px; padding-block: 14px; }
+.plato + .plato::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 1px; background: var(--raya); }
+.plato__nombre, .plato__precio { font-size: 17px; line-height: 1.3; font-weight: 600; }
+.plato__precio { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plato__desc { grid-column: 1 / -1; max-width: 56ch; margin-top: 4px; color: var(--tinta-2); }
 
-/* ───── Acto 3: la carta, como menú impreso ───── */
-.carta { padding: clamp(72px, 8vw, 112px) var(--lado); background: var(--crema); }
-.carta__cabeza { max-width: 1180px; margin: 0 auto 32px; text-align: center; }
-.carta__cabeza h2 { font-size: clamp(56px, 6.4vw, 96px); line-height: 0.95; margin: 8px 0 14px; }
-.carta__cabeza p { color: var(--tinta-2); font-size: 17px; }
-.hoja { position: relative; max-width: 1180px; margin: 0 auto; padding: clamp(32px, 4.4vw, 64px); background: var(--crema); border: var(--borde); border-radius: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(40px, 5vw, 88px); }
-.hoja::before { content: ''; position: absolute; inset: 9px; border: 1.5px solid var(--carbon); border-radius: 8px; pointer-events: none; }
-.familia + .familia { margin-top: 48px; }
-.familia h3 { font-size: 34px; line-height: 1; padding-bottom: 12px; border-bottom: var(--borde); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.familia h3 small { font: 400 12px/1 var(--mono); color: var(--tinta-3); text-transform: uppercase; }
-.plato { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 4px 10px; padding: 13px 0 12px; }
-.plato + .plato { border-top: 1px solid var(--linea); }
-.plato__nombre { font: 600 17px/1.3 var(--texto); }
-.plato__puntos { align-self: end; margin-bottom: 6px; border-bottom: 2px dotted rgba(21, 22, 37, 0.38); min-width: 16px; }
-.plato__precio { font: 600 16px/1.3 var(--texto); font-variant-numeric: tabular-nums; }
-.plato__desc { grid-column: 1 / -1; font-size: 15px; line-height: 1.5; color: var(--tinta-2); max-width: 50ch; }
-
-/* Fotos de la casa: sección oscura para el contraste */
-.casa { border-top: var(--borde); background: var(--tinta); color: var(--crema); padding: clamp(72px, 8vw, 112px) var(--lado); }
-.casa__cabeza { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
-.casa h2 { font-size: clamp(36px, 4vw, 56px); line-height: 1.05; }
-.casa .antetitulo { color: rgba(252, 243, 219, 0.66); }
-.galeria { display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: 260px 260px; gap: 12px; }
-.galeria figure { position: relative; border-radius: 16px; overflow: hidden; }
-.galeria figure:first-child { grid-row: span 2; }
-.galeria img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--salida); }
-.galeria figure:hover img { transform: scale(1.04); }
-.galeria figcaption { position: absolute; left: 12px; bottom: 12px; padding: 7px 12px; border-radius: 999px; background: var(--crema); color: var(--carbon); font: 600 14px/1 var(--texto); }
+/* Visítanos */
+.visitanos { background: var(--amarillo); padding-block: 64px; }
+.visitanos .in { padding-inline: var(--m); max-width: none; display: grid; gap: 32px; }
+.cifra { font-size: 24vw; line-height: .86; letter-spacing: -.045em; }
+.cifra span { display: block; }
+.visitanos .lead { margin-top: 0; max-width: 320px; }
+.visitanos address { margin-top: 24px; font-size: 17px; line-height: 1.4; font-weight: 600; }
+.visitanos address span { display: block; font-weight: 400; }
+.horario { margin-top: 24px; }
+.horario div { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 12px; }
+.horario div::after { content: ''; position: absolute; inset: auto 0 0 0; height: 1px; background: rgba(21, 22, 37, .28); }
+.horario dt { font-weight: 600; } .horario dd { font-variant-numeric: tabular-nums; }
+.nota { font-size: 13px; line-height: 1.4; font-weight: 500; letter-spacing: .01em; }
+.visitanos .nota { margin-top: 12px; }
+.acciones { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
 
 /* Pie */
-.pie { border-top: 1px solid var(--linea); padding: 56px var(--lado) 28px; display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 32px; font-size: 15px; }
-.pie img { height: 44px; width: auto; margin-bottom: 16px; }
-.pie h4 { font: 600 14px/1 var(--texto); margin-bottom: 12px; }
-.pie ul { list-style: none; display: grid; gap: 8px; color: var(--tinta-2); }
-.pie__legal { grid-column: 1 / -1; display: flex; justify-content: space-between; padding-top: 18px; margin-top: 12px; border-top: 1px solid var(--linea); font: 400 11px/1 var(--mono); color: var(--tinta-3); text-transform: uppercase; }
+.pie { background: var(--carbon); color: var(--crema); padding: 48px var(--m) 32px; }
+.pie :focus-visible { outline-color: var(--crema); }
+.pie .logo img { height: 40px; }
+.pie__datos { margin-top: 16px; line-height: 1.5; }
+.pie__enlaces { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 0 24px; }
+.pie__legal { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; color: var(--crema-2); }
 
-.visitanos { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; align-items: center; background: var(--crema); border-top: var(--borde); padding: clamp(64px, 8vw, 112px) var(--lado); scroll-margin-top: 60px; }
-.visitanos__foto { position: relative; margin: 0; border: var(--borde); border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3.2; }
-.visitanos__foto img { width: 100%; height: 100%; object-fit: cover; }
-.visitanos__foto figcaption { position: absolute; left: 14px; bottom: 14px; padding: 7px 12px; border: 2px solid var(--carbon); border-radius: 999px; background: var(--crema); font: 600 14px/1 var(--texto); }
-.visitanos__texto { position: relative; z-index: 2; padding-left: clamp(24px, 3vw, 48px); }
-.visitanos h2 { font-size: clamp(48px, 5.4vw, 84px); line-height: 0.95; margin: 10px 0 14px; }
-.visitanos__lead { font-size: 18px; max-width: 32ch; margin-bottom: 26px; }
-/* El bloque se monta sobre la foto, como una etiqueta pegada */
-.bloque-amarillo { margin-left: calc(-1 * clamp(56px, 8vw, 128px)); padding: clamp(22px, 2.6vw, 32px); background: var(--amarillo); border: var(--borde); border-radius: 14px; max-width: 540px; }
-.bloque-amarillo address { font: 600 clamp(22px, 2.1vw, 28px)/1.2 var(--texto); font-style: normal; margin-bottom: 18px; }
-.bloque-amarillo address small { display: block; margin-top: 4px; font-size: 16px; font-weight: 500; }
-.horario { display: grid; gap: 0; border-top: 2px solid var(--carbon); }
-.horario div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(21, 22, 37, 0.28); font-size: 17px; }
-.horario dt { font-weight: 600; }
-.visitanos__nota { margin-top: 12px; font-size: 14px; color: var(--tinta-2); }
-.visitanos__acciones { display: flex; align-items: center; gap: 22px; margin-top: 26px; flex-wrap: wrap; }
-.pedir--grande { height: 58px; padding: 0 30px; font-size: 17px; }
-section[id] { scroll-margin-top: 84px; }
-.barra { display: none; }
+/* Barra móvil */
+.barra { position: fixed; z-index: 20; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); height: 64px; padding: 8px; display: flex; gap: 8px; border-radius: var(--pildora); background: var(--carbon); }
+.barra :focus-visible { outline-color: var(--crema); outline-offset: 2px; }
+.barra a { flex: 1; padding: 0 16px; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: var(--pildora); color: var(--crema); font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; }
+.barra a.btn--pedir { flex: 1.4; color: var(--carbon); }
 
-/* ───── Móvil: composición propia ───── */
-@media (max-width: 900px) {
-  .cabecera { grid-template-columns: auto 1fr auto; gap: 12px; padding: 10px var(--lado); }
-  .cabecera nav { display: none; }
-  .cabecera__logo img { height: 34px; }
-  .cabecera .pedir { display: none; }
-  .cabecera { grid-template-columns: auto 1fr; }
-  .portada__acciones { display: none; }
-  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-  .carta { padding-bottom: 64px; }
-  .visitanos { grid-template-columns: 1fr; }
-  .visitanos__foto { order: -1; }
-  .visitanos__acciones .pedir { flex: 1 1 100%; }
-  .progreso { max-width: none; }
-  .portada { min-height: 0; }
-  .portada__cuerpo { grid-template-columns: 1fr; grid-template-rows: auto auto; }
-  .portada__escena { order: -1; height: 46svh; }
-  .portada__sol { width: 92vw; right: -10vw; top: 54%; }
-  .portada__mano { right: -6vw; height: 100%; bottom: -2%; }
-  .portada__texto { padding: 18px 0 24px; }
-  .portada__texto h1 { font-size: clamp(44px, 12.5vw, 60px); margin: 10px 0 12px; }
-  .portada__texto p { font-size: 16px; margin-bottom: 0; }
-  .familias { grid-template-columns: 1fr 1fr; }
-  .familias a { padding: 14px var(--lado); font-size: 16px; }
-  .familias a:nth-child(3) { border-left: 0; }
-  .familias a:nth-child(n+3) { border-top: 1px solid var(--linea); }
-  .armado__fija { top: 60px; height: calc(100svh - 60px); }
-  .armado__cabeza { top: 20px; }
-  .armado__cabeza h2 { font-size: 28px; }
-  .respaldo { top: 38%; width: 70vw; }
-  .estado { left: var(--lado); right: var(--lado); width: auto; bottom: calc(96px + env(safe-area-inset-bottom)); }
-  .estado__nombre { font-size: clamp(28px, 8vw, 36px); margin: 8px 0 6px; }
-  .estado__desc { font-size: 14px; min-height: 0; }
-  .estado__final b { font-size: 24px; }
-  .recibo { display: none; }
-  .recibo__cabeza, .recibo__pie { display: none; }
-  .recibo li .p { display: none; }
-  .sello { font-size: 13px; top: -10px; right: 6px; }
-  .carta__cabeza { flex-direction: column; align-items: start; }
-  .hoja { grid-template-columns: 1fr; padding: 22px 18px; border-radius: 18px; }
-  .hoja > div + div { margin-top: 44px; }
-  .plato__nombre { font-size: 16px; }
-  .galeria { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 160px 160px; }
-  .galeria figure:first-child { grid-column: span 2; grid-row: auto; }
-  .pie { grid-template-columns: 1fr 1fr; padding-bottom: 24px; }
-  .pie__legal { flex-direction: column; gap: 6px; }
-  .barra { display: flex; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); gap: 8px; padding: 6px; border-radius: 999px; background: rgba(252, 243, 219, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 0 0 1px var(--linea), 0 10px 30px -12px rgba(21, 22, 37, 0.35); }
-  .barra a:first-child { flex: 1; display: grid; place-items: center; font: 600 15px/1 var(--texto); }
-  .barra .pedir { flex: 1.4; height: 46px; }
-  /* Portada móvil: la vitrina arriba (la comida primero), el bloque amarillo debajo */
-  .portada { grid-template-columns: 1fr; grid-template-rows: auto auto auto; min-height: 0; }
-  .vitrina { grid-column: 1; grid-row: 1; aspect-ratio: 1 / 0.94; border-bottom: var(--borde); }
-  .etiqueta { left: 10px; bottom: 10px; max-width: calc(100% - 56px); padding: 7px 10px 8px 24px; }
-  .etiqueta::before { left: 7px; top: 8px; width: 9px; height: 9px; }
-  .etiqueta b { font-size: 16px; }
-  .vitrina__nota { top: 10px; bottom: auto; right: var(--lado); padding: 5px 10px; border-radius: 999px; background: var(--crema); }
-  .portada__bloque { grid-column: 1; grid-row: 2; border-right: 0; padding: 30px var(--lado) 30px; }
-  .portada__bloque h1 { font-size: clamp(44px, 12.6vw, 60px); margin: 6px 0 14px; }
-  .portada__pregunta { margin-top: 16px; font-size: 16px; }
-  .portada__lead { font-size: 16px; }
-  .portada__recorrido { margin-top: 18px; }
-  .familias { grid-row: 3; grid-template-columns: 1fr 1fr; }
-  .familias a { padding: 15px var(--lado); font-size: 19px; }
-  .familias a:nth-child(3) { border-left: 0; }
-  .familias a:nth-child(n+3) { border-top: 2px solid var(--carbon); }
-  /* Carta móvil */
-  .hoja { grid-template-columns: 1fr; padding: 28px 22px; }
-  .familia h3 { font-size: 28px; }
-  /* Visítanos móvil: foto arriba, el bloque se monta sobre su borde */
-  .visitanos { grid-template-columns: 1fr; padding-top: 48px; }
-  .visitanos__foto { order: 0; aspect-ratio: 4 / 3.4; }
-  .visitanos__texto { padding-left: 0; padding-top: 22px; }
-  .bloque-amarillo { margin-left: 0; }
-  .visitanos__acciones .pedir { flex: 1 1 100%; }
-  .barra { border: 2px solid var(--carbon); box-shadow: none; }
-  .cabecera .secundario { display: none; }
-  .cabecera__logo { padding: 5px 0; }
+@media (min-width: 900px) {
+  :root { --m: 32px; }
+  body { padding-bottom: 0; }
+  .barra { display: none; }
+  .cab-sitio { position: sticky; top: 0; z-index: 30; height: 72px; gap: 8px; }
+  .logo img { height: 40px; }
+  .cab-sitio nav { display: flex; margin-left: 40px; gap: 8px; }
+  .cab-sitio nav a, .cab-sitio__der .txt { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-weight: 600; text-decoration: none; }
+  .cab-sitio nav a:hover, .cab-sitio__der .txt:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .cab-sitio__der { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  section[id], .scroll { scroll-margin-top: 88px; }
+
+  .portada { min-height: min(calc(100svh - 72px), 760px); padding-top: 24px; }
+  .cab { --fs: clamp(72px, 13.16cqw, 176px); --d: clamp(300px, 33.4cqw, 460px); }
+  .l { display: block; }
+  .a, .b { display: inline-block; vertical-align: top; font-size: var(--fs); }
+  .c { font-size: var(--fs); }
+  .a > span, .b > span { animation-delay: 0ms; }
+  .c > span { animation-delay: 60ms; }
+  .bagel { position: absolute; right: 0; top: calc(.88 * var(--fs) - .2 * var(--d)); width: var(--d); margin: 0; }
+  .portada__txt { margin-top: 32px; padding-block: 0 48px; }
+  .estado { font-size: 15px; }
+  .lead { max-width: min(30em, 58cqw); font-size: 20px; }
+  .portada .subr { margin-top: 16px; }
+
+  h2 { font-size: clamp(56px, 7.8vw, 112px); }
+  .vitrina { padding-block: 96px; }
+  .vitrina h2 { margin-inline: var(--m); max-width: 12ch; }
+  .piezas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; overflow: visible; }
+  .piezas li { width: auto; }
+  .pieza__txt { font-size: 19px; }
+
+  .carta { padding-block-start: 96px; }
+  .carta__cab p { max-width: 60ch; font-size: 20px; }
+  .filtros { position: static; margin-top: 24px; padding: 0; }
+  .chips { flex-wrap: wrap; overflow: visible; }
+  .familias { grid-template-columns: 1fr 1fr; column-gap: 88px; row-gap: 48px; padding-top: 48px; padding-bottom: 96px; }
+  .familia[data-fam="bagels"] { grid-column: 1; grid-row: 1 / span 4; }
+  .familia:not([data-fam="bagels"]) { grid-column: 2; }
+  .familia h3 { font-size: 40px; }
+  .plato__nombre, .plato__precio { font-size: 19px; }
+  .carta:has(.filtros :checked:not(#f-todo)) .familias { grid-template-columns: 1fr; max-width: 760px; margin-inline: auto; }
+  .carta:has(.filtros :checked:not(#f-todo)) .familia { grid-column: auto; grid-row: auto; }
+
+  .visitanos { padding-block: 96px; }
+  .visitanos .in { grid-template-columns: 1fr 1fr; column-gap: 64px; align-items: end; }
+  .cifra { font-size: clamp(96px, 15vw, 224px); }
+  .visitanos .lead { font-size: 20px; max-width: 30em; }
+
+  .pie { padding-block: 64px 32px; }
+  .pie__top { display: grid; grid-template-columns: auto 1fr auto; gap: 48px; align-items: start; }
+  .pie__datos, .pie__enlaces { margin-top: 0; }
+  .pie__enlaces { flex-direction: column; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
 </style>
 </head>
 <body>
+<!--
+PENDIENTE (datos que no existen en el proyecto; no se inventan):
+1. Telefono o WhatsApp: sin dato, no hay boton "Llamar".
+2. Instagram u otras redes: sin enlaces, el pie va sin redes.
+3. Horario de festivos y confirmar que el lunes de 9 a 8 es correcto (viene de la ficha de Google Maps del 18-11-2026).
+4. Valoracion "5,0 con 33 opiniones": dato del 18-11-2026, puede haber cambiado.
+5. Carta en conflicto con la app (src/datos/carta-inicial.js): Pan Bagel solo, Caja de cafe, Sopa, Helado y otros combos. Se publica la de la web hasta que se decida cual vale.
+6. Fotos reales del local, del horneado y de los platos: las de la vitrina son ilustrativas; al sustituirlas se quita la linea del pie.
+7. URL publica definitiva (og:url y og:image en el head).
+-->
+<a class="salto" href="#contenido">Saltar al contenido</a>
 
-<header class="cabecera">
-  <a class="cabecera__logo" href="#" aria-label="Le Bagel Club, inicio"><img src="img/logo-carbon.webp" alt="Le Bagel Club"></a>
-  <nav aria-label="Secciones"><a href="#armado">Así se arma</a><a href="#carta">Carta</a><a href="#visitanos">Visítanos</a></nav>
-  <a class="secundario" data-maps href="#" target="_blank" rel="noopener">Cómo llegar</a>
+<header class="cab-sitio">
+  <a class="logo" href="#" aria-label="Le Bagel Club, inicio"><img src="img/logo-carbon.webp" alt="" width="600" height="306"></a>
+  <nav aria-label="Principal">
+    <a href="#carta">Carta</a>
+    <a href="#visitanos">Visítanos</a>
+  </nav>
+  <div class="cab-sitio__der">
+    <a class="txt" href="https://maps.google.com/?cid=5617264684045446991" target="_blank" rel="noopener">Cómo llegar <span class="sr">(se abre en otra pestaña)</span></a>
+    <a class="btn btn--pedir tacto" href="https://www.rappi.com.co/restaurantes/900496488-lebagel-club" target="_blank" rel="noopener">Pedir a domicilio <span class="sr">(se abre en otra pestaña)</span></a>
+  </div>
 </header>
 
-<main>
-  <!-- Acto 1: el producto terminado -->
-  <section class="portada" aria-labelledby="titulo">
-    <div class="portada__bloque">
-      <span class="estado-local" data-estado><i></i><span>Horario en Visítanos</span></span>
-      <p class="portada__pregunta">¿Qué te provoca hoy?</p>
-      <h1 id="titulo">Bagels de verdad, desde 2005.</h1>
-      <p class="portada__lead">Once bagels, café de espresso y panadería del día. En la 14 con 79, en Chapinero.</p>
-      <div class="portada__acciones">
-        <a class="pedir" data-maps href="#" target="_blank" rel="noopener">Cómo llegar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-        <a class="secundario" href="#carta">Ver carta</a>
-      </div>
-      <a class="enlace portada__recorrido" href="#armado">Mira cómo armamos un bagel ↓</a>
-    </div>
-    <div class="vitrina" aria-label="Algunos de la carta">
-      <a href="#familia-bagels"><img src="img/p-salmon-1200.webp" alt="Bagel de salmón con queso crema" fetchpriority="high"><span class="etiqueta"><small>Salmón</small><b>$ 29.950</b></span></a>
-      <a href="#familia-bagels"><img src="img/p-lematin-1200.webp" alt="Bagel Le Matin con huevo, queso crema y tocineta"><span class="etiqueta"><small>Le Matin</small><b>$ 15.950</b></span></a>
-      <a href="#familia-bagels"><img src="img/tipico-1200.webp" alt="Bagel Típico con pernil y aguacate"><span class="etiqueta"><small>Típico</small><b>$ 24.950</b></span></a>
-      <a href="#familia-panaderia"><img src="img/p-panaderia-1200.webp" alt="Croissants, cinnamon roll y un latte"><span class="etiqueta"><small>Panadería y café, desde</small><b>$ 4.000</b></span></a>
-      <span class="vitrina__nota">Fotos de referencia</span>
-    </div>
-    <nav class="familias" aria-label="La carta por familias">
-      <a href="#familia-bagels">Bagels <span>11</span></a>
-      <a href="#familia-cafe">Café <span>7</span></a>
-      <a href="#familia-panaderia">Panadería <span>8</span></a>
-      <a href="#familia-combos">Combos <span>3</span></a>
-    </nav>
-  </section>
+<main id="contenido">
 
-  <!-- Acto 2: cómo se arma -->
-  <section class="armado" id="armado" aria-label="Así armamos un bagel; de ejemplo, el Pollo Plancha">
-    <div class="armado__fija">
-      <div class="armado__cabeza">
-        <div class="antetitulo">Así armamos un bagel</div>
-        <h2>Siete capas,<br>de abajo arriba</h2>
-        <p class="armado__ejemplo">De ejemplo, el Pollo Plancha.</p>
-      </div>
-      <canvas id="lienzo" aria-hidden="true"></canvas>
-      <img class="respaldo" src="img/p-pollo-560.webp" alt="">
+<section class="portada" aria-labelledby="t-portada">
+  <div class="portada__in">
+    <div class="cab">
+      <h1 id="t-portada">
+        <span class="l a"><span>Bagels</span></span>
+        <span class="l b"><span>de verdad,</span></span>
+        <span class="l c"><span>desde 2005.</span></span>
+      </h1>
+      <div class="bagel"><img src="img/bagel-480.webp" srcset="img/bagel-480.webp 480w, img/bagel-880.webp 880w" sizes="(min-width: 900px) 460px, 70vw" width="880" height="880" alt="Bagel de sésamo entero" decoding="async" fetchpriority="high"></div>
+    </div>
+    <div class="portada__txt">
+      <p class="estado" id="estado"><i aria-hidden="true"></i><span>Lun 9 a.m.–8 p.m. · Mar a dom 10 a.m.–6 p.m.</span></p>
+      <p class="lead">Once bagels, café de espresso y panadería del día. En la 14 con 79, en Chapinero.</p>
+      <a class="subr" href="#carta">Ver la carta</a>
+    </div>
+  </div>
+</section>
 
-      <div class="estado" aria-live="polite">
-        <div class="estado__num">Base del bagel</div>
-        <span class="estado__nombre">Bagel de sésamo</span>
-        <p class="estado__desc">Hervido y horneado. Se abre por la mitad.</p>
-        <ol class="progreso" aria-hidden="true"></ol>
-        <div class="estado__final"><b>$ 24.950</b><a class="enlace" href="#familia-bagels">Ver los otros 10 bagels →</a></div>
-      </div>
+<section class="vitrina" aria-labelledby="t-vitrina">
+  <h2 id="t-vitrina">Lo que sale del mostrador</h2>
+  <ul class="piezas" data-sangra>
+    <li><a class="pieza" href="#bagels"><span class="pieza__foto"><img src="img/salmon-600.webp" srcset="img/salmon-600.webp 600w, img/salmon-900.webp 900w" sizes="(min-width: 900px) 25vw, 82vw" width="900" height="672" alt="Bagel de salmón con queso crema y alcaparras" loading="lazy" decoding="async"></span><span class="pieza__txt"><span>Salmón</span><span>$ 29.950</span></span></a></li>
+    <li><a class="pieza" href="#bagels"><span class="pieza__foto"><img src="img/lematin-600.webp" srcset="img/lematin-600.webp 600w, img/lematin-900.webp 900w" sizes="(min-width: 900px) 25vw, 82vw" width="900" height="672" alt="Bagel Le Matin con huevo y tocineta" loading="lazy" decoding="async"></span><span class="pieza__txt"><span>Le Matin</span><span>$ 15.950</span></span></a></li>
+    <li><a class="pieza" href="#bagels"><span class="pieza__foto"><img src="img/italien-600.webp" srcset="img/italien-600.webp 600w, img/italien-900.webp 900w" sizes="(min-width: 900px) 25vw, 82vw" width="900" height="672" alt="Bagel Italien con salami y tomates secos" loading="lazy" decoding="async"></span><span class="pieza__txt"><span>Italien</span><span>$ 27.950</span></span></a></li>
+    <li><a class="pieza" href="#panaderia"><span class="pieza__foto"><img src="img/panaderia-600.webp" srcset="img/panaderia-600.webp 600w, img/panaderia-900.webp 900w" sizes="(min-width: 900px) 25vw, 82vw" width="900" height="672" alt="Croissant, cinnamon roll, plie de arándanos y un latte" loading="lazy" decoding="async"></span><span class="pieza__txt"><span>Panadería y café</span><span>desde $ 4.000</span></span></a></li>
+  </ul>
+</section>
 
-      <div class="recibo oculto" aria-hidden="true">
-        <div class="recibo__cabeza">
-          <div class="recibo__marca">Ficha de preparación</div>
-          <div style="text-align:center">Pollo Plancha · 7 capas</div>
-          <hr>
-        </div>
-        <ul></ul>
-        <hr>
-        <div class="recibo__total"><span>Precio</span><span id="total">$ 24.950</span></div>
-        <div class="sello">Listo</div>
+<section class="carta" id="carta" aria-labelledby="t-carta">
+  <div class="carta__cab in">
+    <h2 id="t-carta">La carta</h2>
+    <p>Pídelo en el mostrador o desde la mesa con el QR. Precios en pesos colombianos.</p>
+  </div>
+  <fieldset class="filtros">
+    <legend class="sr">Filtrar la carta por familia</legend>
+    <div class="chips in" data-sangra>
+      <input class="sr" type="radio" name="fam" id="f-todo" checked><label class="tacto" for="f-todo">Todo</label>
+      <input class="sr" type="radio" name="fam" id="f-bagels"><label class="tacto" for="f-bagels">Bagels</label>
+      <input class="sr" type="radio" name="fam" id="f-combos"><label class="tacto" for="f-combos">Combos</label>
+      <input class="sr" type="radio" name="fam" id="f-cafe"><label class="tacto" for="f-cafe">Café</label>
+      <input class="sr" type="radio" name="fam" id="f-panaderia"><label class="tacto" for="f-panaderia">Panadería</label>
+      <input class="sr" type="radio" name="fam" id="f-bebidas"><label class="tacto" for="f-bebidas">Bebidas</label>
+    </div>
+  </fieldset>
+  <div class="familias in">
+    <section class="familia" id="bagels" data-fam="bagels" aria-labelledby="h-bagels">
+      <h3 id="h-bagels">Bagels <span>11</span></h3>
+      <ul>
+        <li class="plato">
+          <span class="plato__nombre">Le Matin</span>
+          <span class="plato__precio">$ 15.950</span>
+          <p class="plato__desc">Huevos, queso crema y tocineta.</p>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Pollo Plancha</span>
+          <span class="plato__precio">$ 24.950</span>
+          <p class="plato__desc">Pollo a la plancha, pepperoni, mozzarella, tomate, aguacate, queso crema y salsa de la casa.</p>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Dip de Pollo</span>
+          <span class="plato__precio">$ 24.950</span>
+          <p class="plato__desc">Pollo, queso crema, cebolla roja, tomate y tocineta.</p>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Típico</span>
+          <span class="plato__precio">$ 24.950</span>
+          <p class="plato__desc">Pernil de cerdo, queso sabana, aguacate, cebolla encurtida, queso crema y salsa de maíz dulce.</p>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Italien</span>
+          <span class="plato__precio">$ 27.950</span>
+          <p class="plato__desc">Salami, pepperoni, ricotta, tomates secos, pesto y queso crema.</p>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Mediterráneo</span>
+          <span class="plato__precio">$ 27.950</span>
+          <p class="plato__desc">Jamón serrano, chorizo, pimentones, pepinillos y queso crema.</p>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Salmón</span>
+          <span class="plato__precio">$ 29.950</span>
+          <p class="plato__desc">Salmón, aguacate, pepino, alcaparras, queso crema y salsa de la casa.</p>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Dip de Salmón</span>
+          <span class="plato__precio">$ 27.950</span>
+          <p class="plato__desc">Salmón, cebolla, pepino y queso crema.</p>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Vegetariano</span>
+          <span class="plato__precio">$ 15.950</span>
+          <p class="plato__desc">Aguacate, tomate, pepino, pepinillos, pesto y queso crema.</p>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Bagel Blea</span>
+          <span class="plato__precio">$ 11.950</span>
+          <p class="plato__desc">Arequipe, queso costeño, mermelada y chantilly.</p>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Frosting Club</span>
+          <span class="plato__precio">$ 11.950</span>
+          <p class="plato__desc">Durazno, frosting y leche condensada.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="familia" id="combos" data-fam="combos" aria-labelledby="h-combos">
+      <h3 id="h-combos">Combos <span>3</span></h3>
+      <ul>
+        <li class="plato">
+          <span class="plato__nombre">Le Matin en combo</span>
+          <span class="plato__precio">$ 19.000</span>
+          <p class="plato__desc">Le Matin con bebida.</p>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Combo Clásico</span>
+          <span class="plato__precio">$ 28.000</span>
+          <p class="plato__desc">Dip de Pollo, Típico o Pollo Plancha, con bebida.</p>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Combo Premium</span>
+          <span class="plato__precio">$ 31.000</span>
+          <p class="plato__desc">Italien o Mediterráneo, con bebida.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="familia" id="cafe" data-fam="cafe" aria-labelledby="h-cafe">
+      <h3 id="h-cafe">Café <span>7</span></h3>
+      <ul>
+        <li class="plato">
+          <span class="plato__nombre">Espresso</span>
+          <span class="plato__precio">$ 4.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Americano</span>
+          <span class="plato__precio">$ 6.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Latte 7 onzas</span>
+          <span class="plato__precio">$ 7.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Latte 9 onzas</span>
+          <span class="plato__precio">$ 8.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Cappuccino</span>
+          <span class="plato__precio">$ 8.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Chocolate</span>
+          <span class="plato__precio">$ 8.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Aromática</span>
+          <span class="plato__precio">$ 8.000</span>
+        </li>
+      </ul>
+    </section>
+    <section class="familia" id="panaderia" data-fam="panaderia" aria-labelledby="h-panaderia">
+      <h3 id="h-panaderia">Panadería <span>8</span></h3>
+      <ul>
+        <li class="plato">
+          <span class="plato__nombre">Croissant</span>
+          <span class="plato__precio">$ 6.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Croissant de chocolate</span>
+          <span class="plato__precio">$ 7.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Cinnamon Roll</span>
+          <span class="plato__precio">$ 7.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Plie arándanos</span>
+          <span class="plato__precio">$ 8.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Croissant de almendras</span>
+          <span class="plato__precio">$ 12.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Galleta</span>
+          <span class="plato__precio">$ 6.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Torta</span>
+          <span class="plato__precio">$ 8.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Cheesecake</span>
+          <span class="plato__precio">$ 9.500</span>
+        </li>
+      </ul>
+    </section>
+    <section class="familia" id="bebidas" data-fam="bebidas" aria-labelledby="h-bebidas">
+      <h3 id="h-bebidas">Bebidas <span>6</span></h3>
+      <ul>
+        <li class="plato">
+          <span class="plato__nombre">Gaseosa</span>
+          <span class="plato__precio">$ 6.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Agua</span>
+          <span class="plato__precio">$ 5.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Limonada natural</span>
+          <span class="plato__precio">$ 7.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Club Colombia</span>
+          <span class="plato__precio">$ 8.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Stella Artois</span>
+          <span class="plato__precio">$ 10.000</span>
+        </li>
+        <li class="plato">
+          <span class="plato__nombre">Corona</span>
+          <span class="plato__precio">$ 10.000</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+</section>
+
+<section class="visitanos" id="visitanos" aria-labelledby="t-visitanos">
+  <div class="in">
+    <h2 class="cifra" id="t-visitanos"><span>La 14</span> <span>con 79</span></h2>
+    <div>
+      <p class="lead">Entra, pide en el mostrador y siéntate. ¿Vas con prisa? Te lo empacamos.</p>
+      <address>Cra. 14 #79-47, piso 1<span>Chapinero, Bogotá</span></address>
+      <dl class="horario">
+        <div><dt>Lunes</dt><dd>9 a.m. – 8 p.m.</dd></div>
+        <div><dt>Martes a domingo</dt><dd>10 a.m. – 6 p.m.</dd></div>
+      </dl>
+      <p class="nota">Horario según la ficha de Google Maps · 5,0 con 33 opiniones.</p>
+      <div class="acciones">
+        <a class="btn btn--carbon tacto" href="https://maps.google.com/?cid=5617264684045446991" target="_blank" rel="noopener">Abrir en Google Maps <span class="sr">(se abre en otra pestaña)</span></a>
+        <a class="subr" href="https://www.rappi.com.co/restaurantes/900496488-lebagel-club" target="_blank" rel="noopener">Pedir a domicilio en Rappi <span class="sr">(se abre en otra pestaña)</span></a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="casa" aria-labelledby="titulo-casa">
-    <div class="casa__cabeza">
-      <div>
-        <div class="antetitulo">De la casa</div>
-        <h2 id="titulo-casa">Lo que sale del mostrador</h2>
-      </div>
-    </div>
-    <div class="galeria">
-      <figure><img src="img/plato-combo-toldo.webp" alt="Combo de bagel, croissant y limonada" loading="lazy"><figcaption>Combos</figcaption></figure>
-      <figure><img src="img/plato-italien.webp" alt="Bagel Italien" loading="lazy"><figcaption>Italien</figcaption></figure>
-      <figure><img src="img/latte-1200.webp" alt="Latte" loading="lazy"><figcaption>Café</figcaption></figure>
-      <figure><img src="img/plato-dulces.webp" alt="Bagel dulce" loading="lazy"><figcaption>Bagels dulces</figcaption></figure>
-      <figure><img src="img/cajas-club.webp" alt="Cajas de Le Bagel Club para llevar" loading="lazy"><figcaption>Para llevar</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- Acto 3: la carta -->
-  <section class="carta" id="carta" aria-labelledby="titulo-carta">
-    <div class="carta__cabeza">
-      <div class="antetitulo">Bagels, café y panadería</div>
-      <h2 id="titulo-carta">La carta</h2>
-      <p>Pídelo en el mostrador o desde la mesa con el QR.</p>
-    </div>
-    <div class="hoja" id="hoja"></div>
-  </section>
-
-  <section class="visitanos" id="visitanos" aria-labelledby="titulo-visitanos">
-    <figure class="visitanos__foto"><img src="img/aviso-open.webp" alt="Cartel de Le Bagel Club en la entrada del local" loading="lazy"><figcaption>La entrada</figcaption></figure>
-    <div class="visitanos__texto">
-      <div class="antetitulo">Visítanos</div>
-      <h2 id="titulo-visitanos">Estamos en la 14 con 79</h2>
-      <p class="visitanos__lead">Entra, pide en el mostrador y siéntate. ¿Vas con prisa? Te lo empacamos.</p>
-      <div class="bloque-amarillo">
-        <address>Cra. 14 #79-47, piso 1<small>Chapinero, Bogotá</small></address>
-        <dl class="horario">
-          <div><dt>Lunes</dt><dd>9 a.m. – 8 p.m.</dd></div>
-          <div><dt>Martes a domingo</dt><dd>10 a.m. – 6 p.m.</dd></div>
-        </dl>
-        <p class="visitanos__nota">Horario según la ficha de Google Maps · 5,0 con 33 opiniones.</p>
-      </div>
-      <div class="visitanos__acciones">
-        <a class="pedir pedir--grande" data-maps href="#" target="_blank" rel="noopener">Abrir en Google Maps <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-        <a class="enlace" data-rappi href="#" target="_blank" rel="noopener" hidden>Domicilios por Rappi ↗</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="pie">
-  <div><img src="img/logo-carbon.webp" alt="Le Bagel Club"><p>Cra. 14 #79-47, piso 1<br>Bogotá</p></div>
-  <div><h4>Visítanos</h4><ul><li><a data-maps href="#" target="_blank" rel="noopener">Abrir en Google Maps</a></li><li>Lun 9 a.m. – 8 p.m.</li><li>Mar a dom 10 a.m. – 6 p.m.</li></ul></div>
-  <div><h4>La casa</h4><ul><li><a href="#carta">Carta</a></li><li><a href="#armado">Así se arma</a></li></ul></div>
-  <div><h4>En el local</h4><ul><li>Pide en el mostrador</li><li>o en la mesa con el QR</li><li data-rappi-pie hidden><a data-rappi href="#" target="_blank" rel="noopener">Domicilios por Rappi ↗</a></li></ul></div>
-  <div class="pie__legal"><span>Le Bagel Club · Bogotá · desde 2005</span><span>Fotos de referencia</span></div>
+  <div class="pie__top">
+    <a class="logo" href="#" aria-label="Le Bagel Club, inicio"><img src="img/logo-crema.webp" alt="" width="600" height="306" loading="lazy" decoding="async"></a>
+    <address class="pie__datos">Cra. 14 #79-47, piso 1 · Chapinero, Bogotá<br>Lun 9 a.m.–8 p.m. · Mar a dom 10 a.m.–6 p.m.</address>
+    <nav class="pie__enlaces" aria-label="Enlaces del pie">
+      <a class="subr" href="https://maps.google.com/?cid=5617264684045446991" target="_blank" rel="noopener">Abrir en Google Maps <span class="sr">(se abre en otra pestaña)</span></a>
+      <a class="subr" href="https://www.rappi.com.co/restaurantes/900496488-lebagel-club" target="_blank" rel="noopener">Pedir a domicilio en Rappi <span class="sr">(se abre en otra pestaña)</span></a>
+      <a class="subr" href="#carta">Carta</a>
+    </nav>
+  </div>
+  <p class="pie__legal nota"><span>Le Bagel Club · Bogotá · desde 2005</span><span>Fotos ilustrativas; la presentación puede variar.</span></p>
 </footer>
 
 <nav class="barra" aria-label="Acciones">
-  <a href="#carta">Carta</a>
-  <a class="pedir" data-maps href="#" target="_blank" rel="noopener">Cómo llegar</a>
+  <a class="tacto" href="#carta">Carta</a>
+  <a class="tacto" href="https://maps.google.com/?cid=5617264684045446991" target="_blank" rel="noopener">Cómo llegar <span class="sr">(se abre en otra pestaña)</span></a>
+  <a class="btn--pedir tacto" href="https://www.rappi.com.co/restaurantes/900496488-lebagel-club" target="_blank" rel="noopener" aria-label="Pedir a domicilio en Rappi">Pedir</a>
 </nav>
 
-<script type="module">
-// Enlaces verificados el 18-11-2026.
-const MAPS = 'https://maps.google.com/?cid=5617264684045446991';   // ficha «Le Bagel Club», Cra. 14 #79-47 Piso 1, Bogotá
-const RAPPI = 'https://www.rappi.com.co/restaurantes/900496488-lebagel-club';   // «Lebagel Club - Chapinero», Carrera 14 79-47 (verificado el 18-11-2026)
-document.querySelectorAll('[data-maps]').forEach(a => a.href = MAPS);
-if (RAPPI) { document.querySelectorAll('[data-rappi]').forEach(a => { a.href = RAPPI; a.hidden = false; }); document.querySelectorAll('[data-rappi-pie]').forEach(e => e.hidden = false); }
-
-// Abierto o cerrado según la ficha de Google Maps: lunes 9–20, martes a domingo 10–18 (hora de Bogotá).
-(() => {
-  const ahora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Bogota' }));
-  const dia = ahora.getDay(), [abre, cierra] = dia === 1 ? [9, 20] : [10, 18];
-  const h = ahora.getHours() + ahora.getMinutes() / 60, abierto = h >= abre && h < cierra;
-  const hora = n => (n > 12 ? n - 12 : n) + (n >= 12 ? ' p.m.' : ' a.m.');
-  const siguiente = h < abre ? abre : (dia === 0 ? 9 : 10);
-  document.querySelectorAll('[data-estado]').forEach(e => { e.classList.toggle('abierto', abierto); e.querySelector('span').textContent = abierto ? `Abierto ahora · hasta las ${hora(cierra)}` : `Cerrado · abre a las ${hora(siguiente)}`; });
+<script>
+// Único JavaScript de la página: estado abierto/cerrado según la ficha de Google Maps
+// (lunes 9-20, martes a domingo 10-18, hora de Bogotá). Sin JS queda el horario escrito.
+(function () {
+  var e = document.getElementById('estado');
+  if (!e) return;
+  var ahora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Bogota' }));
+  var dia = ahora.getDay(), a = dia === 1 ? [9, 20] : [10, 18], abre = a[0], cierra = a[1];
+  var h = ahora.getHours() + ahora.getMinutes() / 60, abierto = h >= abre && h < cierra;
+  function hora(n) { return (n > 12 ? n - 12 : n) + (n >= 12 ? ' p.m.' : ' a.m.'); }
+  var siguiente = h < abre ? abre : (dia === 0 ? 9 : 10);
+  e.classList.add('con-js');
+  e.querySelector('span').textContent = abierto ? 'Abierto ahora · hasta las ' + hora(cierra) : 'Cerrado · abre a las ' + hora(siguiente);
 })();
-
-// Fuente del armado: si existe fotogramas/secuencia.json (stop motion, ver stopmotion/GUIA-SESION.md)
-// se usan las fotos; si no, el modelo 3D.
-const SECUENCIA = await fetch('fotogramas/secuencia.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-
-// Mismo orden que las capas de escena.js, de abajo arriba.
-const PASOS = [
-  ['Queso crema', 'Untado de borde a borde sobre la base.'],
-  ['Pepperoni', 'Rodajas finas que se doblan con el calor.'],
-  ['Tomate', 'En rodajas, fresco.'],
-  ['Pechuga a la plancha', 'Entera, gruesa y dorada.'],
-  ['Mozzarella', 'En tajadas, sobre el pollo caliente.'],
-  ['Aguacate', 'En medialunas, abierto en abanico.'],
-  ['Salsa de la casa', 'La receta se queda en la cocina.'],
-];
-// Momentos del recorrido (0 a 1). Con el 3D salen de la línea de tiempo de escena.js;
-// con el stop motion, de secuencia.json: cada línea se marca en la foto en que su capa queda asentada.
-// El fotograma que se ve es el más cercano a p: se adelanta medio fotograma para que la línea y la foto coincidan.
-const MEDIO = SECUENCIA ? 0.5 / (SECUENCIA.total - 1) : 0;
-const TIEMPOS = SECUENCIA ? {
-  inicio: k => (SECUENCIA.capas[k]?.inicio ?? 2) - MEDIO,
-  aterriza: k => (SECUENCIA.capas[k]?.aterriza ?? 2) - MEDIO,
-  cierre: SECUENCIA.cierre - MEDIO, ficha: SECUENCIA.conFicha - MEDIO,
-} : {
-  inicio: k => 0.17 + k * 0.095,
-  aterriza: k => 0.17 + k * 0.095 + 0.078,   // 78 % de la ventana de cada capa en escena.js
-  cierre: 0.948, ficha: 0.12,                // la tapa termina de bajar
-};
-const inicioPaso = TIEMPOS.inicio, aterriza = TIEMPOS.aterriza, CIERRE = TIEMPOS.cierre;
-
-const recibo = document.querySelector('.recibo'), lista = recibo.querySelector('ul');
-lista.innerHTML = PASOS.map(([n], k) => `<li><i>${String(k + 1).padStart(2, '0')}</i><span>${n}</span><span class="p"></span><b>✓</b></li>`).join('');
-const progreso = document.querySelector('.progreso');
-progreso.innerHTML = PASOS.map(() => '<li></li>').join('');
-const barras = [...progreso.children];
-const filas = [...lista.children];
-const estado = document.querySelector('.estado'), total = document.getElementById('total'), sello = recibo.querySelector('.sello');
-
-// Motor 3D
-const lienzo = document.getElementById('lienzo'), respaldo = document.querySelector('.respaldo');
-let motor = null;
-try {
-  const m = await import('./escena.js');
-  const movil = matchMedia('(max-width: 900px)').matches;
-  motor = SECUENCIA
-    ? m.crearSecuencia(lienzo, { total: SECUENCIA.total, ruta: `fotogramas/${movil ? 'movil' : 'escritorio'}/`, encaje: movil ? 'arriba' : 'cubrir' })
-    : m.crearEscena(lienzo, { centroMovil: 0.16 });
-  document.documentElement.dataset.armado = SECUENCIA ? 'fotos' : '3d';
-  window.__texturas = m.texturasCargadas;
-  requestAnimationFrame(() => requestAnimationFrame(() => { lienzo.classList.add('listo'); respaldo.classList.add('fuera'); }));
-} catch (e) { console.warn('Sin 3D, se queda la foto', e); }
-
-// La interfaz sigue a lo que se ve en el 3D, cuadro a cuadro.
-let clave = '';
-function pintar(p) {
-  let rotulo = -1; PASOS.forEach((_, k) => { if (p >= inicioPaso(k) + 0.01) rotulo = k; });
-  const impresas = PASOS.filter((_, k) => p >= aterriza(k)).length;
-  const cerrado = p >= CIERRE, conRecibo = p >= TIEMPOS.ficha;
-  const nueva = [rotulo, impresas, cerrado, conRecibo].join();
-  if (nueva === clave) return;
-  const rotuloAntes = clave.split(',')[0], cerradoAntes = clave.split(',')[2]; clave = nueva;
-  recibo.classList.toggle('oculto', !conRecibo);
-  filas.forEach((f, k) => { f.classList.toggle('si', k < impresas); f.classList.toggle('ahora', k === rotulo && k >= impresas && !cerrado); });
-  barras.forEach((b, k) => { b.classList.toggle('si', k < impresas); b.classList.toggle('ahora', k === rotulo && k >= impresas); });
-  sello.classList.toggle('si', cerrado);
-  estado.classList.toggle('cerrado', cerrado);
-  if (String(rotulo) === rotuloAntes && String(cerrado) === cerradoAntes) return;
-  const [num, nombre, desc] = cerrado ? ['Ficha completa', 'Así queda el Pollo Plancha', 'Siete capas en un bagel de sésamo.']
-    : rotulo < 0 ? ['Base del bagel', 'Bagel de sésamo', 'Hervido y horneado. Se abre por la mitad.']
-    : [`Capa ${rotulo + 1} de ${PASOS.length}`, ...PASOS[rotulo]];
-  estado.querySelector('.estado__num').textContent = num;
-  const caja = estado.querySelector('.estado__nombre');
-  caja.innerHTML = nombre.split(' ').map(w => `<span class="l" style="opacity:0;transform:translateY(.3em)">${w}</span>`).join(' ');
-  estado.querySelector('.estado__desc').textContent = desc;
-  requestAnimationFrame(() => requestAnimationFrame(() => caja.querySelectorAll('.l').forEach((l, k) => { l.style.transitionDelay = `${k * 50}ms`; l.style.opacity = 1; l.style.transform = 'none'; })));
-}
-motor?.alCuadro(pintar);
-
-const seccion = document.getElementById('armado'), cabecera = document.querySelector('.cabecera');
-function alDesplazar(inmediato = false) {
-  const r = seccion.getBoundingClientRect(), recorrido = seccion.offsetHeight - innerHeight;
-  const p = Math.min(1, Math.max(0, -r.top / recorrido));
-  motor ? motor.progreso(p, inmediato) : pintar(p);
-  motor?.pausar(r.bottom < 0 || r.top > innerHeight);
-  cabecera.classList.toggle('con-borde', scrollY > 8);
-}
-addEventListener('scroll', () => alDesplazar(), { passive: true });
-addEventListener('resize', () => motor?.tamano());
-window.__irA = p => { const t = seccion.offsetHeight - innerHeight; scrollTo(0, seccion.offsetTop + p * t); alDesplazar(true); };
-alDesplazar(true);
-
-// Carta: categorías y precios de la carta actual.
-const CARTA = [
-  ['Bagels', [
-    ['Le Matin', 'Huevos, queso crema y tocineta.', 15950],
-    ['Pollo Plancha', 'Pollo a la plancha, pepperoni, mozzarella, tomate, aguacate, queso crema y salsa de la casa.', 24950, true],
-    ['Dip de Pollo', 'Pollo, queso crema, cebolla roja, tomate y tocineta.', 24950],
-    ['Típico', 'Pernil de cerdo, queso sabana, aguacate, cebolla encurtida, queso crema y salsa de maíz dulce.', 24950],
-    ['Italien', 'Salami, pepperoni, ricotta, tomates secos, pesto y queso crema.', 27950],
-    ['Mediterráneo', 'Jamón serrano, chorizo, pimentones, pepinillos y queso crema.', 27950],
-    ['Salmón', 'Salmón, aguacate, pepino, alcaparras, queso crema y salsa de la casa.', 29950],
-    ['Dip de Salmón', 'Salmón, cebolla, pepino y queso crema.', 27950],
-    ['Vegetariano', 'Aguacate, tomate, pepino, pepinillos, pesto y queso crema.', 15950],
-    ['Bagel Blea', 'Arequipe, queso costeño, mermelada y chantilly.', 11950],
-    ['Frosting Club', 'Durazno, frosting y leche condensada.', 11950],
-  ]],
-  ['Combos', [['Le Matin en combo', 'Le Matin con bebida.', 19000], ['Combo Clásico', 'Dip de Pollo, Típico o Pollo Plancha, con bebida.', 28000], ['Combo Premium', 'Italien o Mediterráneo, con bebida.', 31000]]],
-  ['Café', [['Espresso', '', 4000], ['Americano', '', 6000], ['Latte 7 onzas', '', 7000], ['Latte 9 onzas', '', 8000], ['Cappuccino', '', 8000], ['Chocolate', '', 8000], ['Aromática', '', 8000]]],
-  ['Panadería', [['Croissant', '', 6000], ['Croissant de chocolate', '', 7000], ['Cinnamon Roll', '', 7000], ['Plie arándanos', '', 8000], ['Croissant de almendras', '', 12000], ['Galleta', '', 6000], ['Torta', '', 8000], ['Cheesecake', '', 9500]]],
-  ['Bebidas', [['Gaseosa', '', 6000], ['Agua', '', 5000], ['Limonada natural', '', 7000], ['Club Colombia', '', 8000], ['Stella Artois', '', 10000], ['Corona', '', 10000]]],
-];
-const pesos = n => '$ ' + n.toLocaleString('es-CO');
-const ancla = n => 'familia-' + n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const familia = ([nombre, platos]) => `<section class="familia" id="${ancla(nombre)}"><h3>${nombre}<small>${platos.length} opciones</small></h3>${platos.map(([n, d, p, dest]) =>
-  `<div class="plato${dest ? ' plato--destacado' : ''}"><span class="plato__nombre">${n}</span><span class="plato__puntos" aria-hidden="true"></span><span class="plato__precio">${pesos(p)}</span>${d ? `<span class="plato__desc">${d}</span>` : ''}</div>`).join('')}</section>`;
-// Dos columnas: bagels a la izquierda; combos, café, panadería y bebidas a la derecha.
-document.getElementById('hoja').innerHTML = `<div>${familia(CARTA[0])}</div><div>${CARTA.slice(1).map(familia).join('')}</div>`;
 </script>
 </body>
 </html>
